@@ -1,0 +1,93 @@
+﻿@model SiteSetting
+
+@{
+    ViewData["Title"] = "Site Ayarını Sil";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-trash3 me-2"></i> Site Ayarını Sil</h5>
+                    <a asp-action="Index" class="btn btn-light btn-sm">
+                        <i class="bi bi-arrow-left"></i> Listeye Dön
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <h6 class="text-warning mb-3">Bu işlemi geri alamazsınız!</h6>
+
+                    <dl class="row mb-4">
+                        <dt class="col-sm-3 fw-semibold">Telefon</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Phone)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">E-posta</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Adres</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Address)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Facebook</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Facebook)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Instagram</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Instagram)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Twitter</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Twitter)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">LinkedIn</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.LinkedIn)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">YouTube</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.YouTube)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Logo</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Logo)</dd>
+
+                        <dt class="col-sm-3">SMTP Sunucusu</dt>
+                        <dd class="col-sm-9">@Model.SmtpServer</dd>
+
+                        <dt class="col-sm-3">SMTP Portu</dt>
+                        <dd class="col-sm-9">@Model.SmtpPort</dd>
+
+                        <dt class="col-sm-3">SMTP Gönderen Mail</dt>
+                        <dd class="col-sm-9">@Model.SmtpEmail</dd>
+
+                        <dt class="col-sm-3">Mail Şifresi</dt>
+                        <dd class="col-sm-9">@Model.EmailPassword</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Anahtar Kelimeler</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Keywords)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Meta Açıklama</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MetaDescription)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Meta Başlık</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.MetaTitle)</dd>
+
+                        <dt class="col-sm-3 fw-semibold">Dil</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Language)</dd>
+                    </dl>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-end">
+                            <button type="submit" class="btn btn-danger me-2">
+                                <i class="bi bi-trash3 me-1"></i> Sil
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle me-1"></i> Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+}

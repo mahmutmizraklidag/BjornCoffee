@@ -1,0 +1,266 @@
+﻿@model JobApplication
+@{
+    ViewData["Title"] = "Kariyer";
+    ViewData["MetaDescription"] = "Björn Coffee Bizimle Çalışmak İstermisiniz?";
+    ViewData["MetaKeywords"] = "Björn Coffee,Kariyer";
+
+}
+@{
+    ViewData["Title"] = "Bizimle Çalışmak İster misiniz? – Bjørn Coffee";
+}
+
+<style>
+    /* ====== GENEL TASARIM ====== */
+    .career-wrapper {
+        max-width: 900px;
+        margin: auto;
+    }
+
+    .career-card {
+        background: #fff;
+        padding: 40px 35px;
+        border-radius: 18px;
+        box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+        border: 1px solid #eee;
+        transition: 0.3s ease;
+    }
+
+        .career-card:hover {
+            box-shadow: 0 18px 55px rgba(0,0,0,0.12);
+        }
+
+    .career-title {
+        font-size: 28px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 25px;
+        color: #018036; /* YEŞİL */
+    }
+
+    /* ====== LABEL ====== */
+    .career-card label {
+        font-weight: 600;
+        color: #018036; /* YEŞİL */
+    }
+
+    /* ====== INPUT / SELECT TASARIM ====== */
+    .career-card .form-control,
+    .career-card .form-select {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        padding: 12px 14px;
+        font-size: 15px;
+        transition: all 0.25s ease;
+    }
+
+        .career-card .form-control:focus,
+        .career-card .form-select:focus {
+            border-color: #018036; /* YEŞİL */
+            box-shadow: 0 0 0 0.2rem rgba(1,128,54,0.25); /* YEŞİL SHADOW */
+        }
+
+    /* ====== BUTTON TASARIM ====== */
+    .kf-btn {
+        background: linear-gradient(135deg, #018036, #02a344); /* YEŞİL GEÇİŞ */
+        border: none;
+        padding: 14px 35px;
+        border-radius: 30px;
+        font-size: 17px;
+        color: #fff;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .kf-btn:hover {
+            background: linear-gradient(135deg, #02a344, #018036); /* TERS GEÇİŞ */
+            transform: translateY(-2px);
+        }
+
+        .kf-btn i {
+            transition: 0.3s;
+        }
+
+        .kf-btn:hover i {
+            transform: translateX(4px);
+        }
+
+    /* ====== SWEETALERT SUCCESS BOX ====== */
+    .success-message-global {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(135deg, #018036, #02a344); /* YEŞİL */
+        color: #fff;
+        padding: 15px 25px;
+        border-radius: 12px;
+        font-weight: 600;
+        z-index: 999999 !important;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        animation: fadeIn 0.4s ease-in-out;
+    }
+    /* Chrome, Edge için takvim ikonunu geri getir */
+    .date-input::-webkit-calendar-picker-indicator {
+        opacity: 1 !important;
+        display: block !important;
+        cursor: pointer !important;
+        filter: invert(35%) sepia(90%) saturate(500%) hue-rotate(90deg); /* yeşile yakın */
+    }
+
+    /* Date inputun ikonunun görünmesini engelleyen resetleri kaldır */
+    .date-input::-webkit-inner-spin-button,
+    .date-input::-webkit-clear-button {
+        display: block !important;
+    }
+
+    label{
+        
+        padding-bottom: 1px !important;
+        padding-top: 15px !important;
+    }
+</style>
+
+
+<div class="wrapper career-wrapper">
+
+    <section class="section kf-contacts-form">
+        <div class="container">
+
+            <div class="career-card element-anim-1 scroll-animate" data-animate="active">
+
+                <h3 class="career-title">Bizimle Çalışmak İster misiniz?</h3>
+
+                <form asp-action="Index" method="post" enctype="multipart/form-data" class="row g-3">
+
+                    <div class="row">
+
+                        <!-- Ad Soyad -->
+                        <div class="col-md-6">
+                            <label class="form-label">Ad Soyad</label>
+                            <input asp-for="FullName" class="form-control" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Doğum Tarihi -->
+                        <div class="col-md-6">
+                            <label class="form-label">Doğum Tarihi</label>
+                            <input asp-for="BirthDate" type="date" class="form-control date-input" />
+                            <span asp-validation-for="BirthDate" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Telefon -->
+                        <div class="col-md-6">
+                            <label class="form-label">Telefon</label>
+                            <input asp-for="Phone" class="form-control" placeholder="05xxxxxxxxx" />
+                            <span asp-validation-for="Phone" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input asp-for="Email" type="email" class="form-control" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Şehir -->
+                        <div class="col-md-4">
+                            <label class="form-label">Yaşadığı Şehir</label>
+                            <select asp-for="City" class="form-select">
+                                <option value="">Seçiniz</option>
+                                @foreach (var city in new[]
+                                {
+                                    "Adana","Adıyaman","Afyonkarahisar","Ağrı","Amasya","Ankara","Antalya","Artvin","Aydın",
+                                    "Balıkesir","Bilecik","Bingöl","Bitlis","Bolu","Burdur","Bursa","Çanakkale","Çankırı","Çorum",
+                                    "Denizli","Diyarbakır","Edirne","Elazığ","Erzincan","Erzurum","Eskişehir","Gaziantep","Giresun",
+                                    "Gümüşhane","Hakkâri","Hatay","Isparta","Mersin","İstanbul","İzmir","Kars","Kastamonu","Kayseri",
+                                    "Kırklareli","Kırşehir","Kocaeli","Konya","Kütahya","Malatya","Manisa","Kahramanmaraş","Mardin",
+                                    "Muğla","Muş","Nevşehir","Niğde","Ordu","Rize","Sakarya","Samsun","Siirt","Sinop","Sivas","Tekirdağ",
+                                    "Tokat","Trabzon","Tunceli","Şanlıurfa","Uşak","Van","Yozgat","Zonguldak","Aksaray","Bayburt",
+                                    "Karaman","Kırıkkale","Batman","Şırnak","Bartın","Ardahan","Iğdır","Yalova","Karabük","Kilis",
+                                    "Osmaniye","Düzce"
+                                })
+                                {
+                                    <option>@city</option>
+                                }
+                            </select>
+                            <span asp-validation-for="City" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Askerlik -->
+                        <div class="col-md-4">
+                            <label class="form-label">Askerlik Durumu</label>
+                            <select asp-for="MilitaryStatus" class="form-select">
+                                <option value="">Seçiniz</option>
+                                <option>Yapıldı</option>
+                                <option>Tecilli</option>
+                                <option>Muaf</option>
+                            </select>
+                            <span asp-validation-for="MilitaryStatus" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Eğitim -->
+                        <div class="col-md-4">
+                            <label class="form-label">Eğitim Durumu</label>
+                            <select asp-for="EducationStatus" class="form-select">
+                                <option value="">Seçiniz</option>
+                                <option>İlköğretim</option>
+                                <option>Lise</option>
+                                <option>Ön Lisans</option>
+                                <option>Lisans</option>
+                                <option>Yüksek Lisans</option>
+                                <option>Doktora</option>
+                            </select>
+                            <span asp-validation-for="EducationStatus" class="text-danger small"></span>
+                        </div>
+
+                        <!-- CV -->
+                        <div class="col-md-12">
+                            <label class="form-label">CV Yükle (PDF / Word)</label>
+                            <input asp-for="CvFilePath" type="file" class="form-control" />
+                            <span asp-validation-for="CvFilePath" class="text-danger small"></span>
+                        </div>
+
+                        <div class="col-12 mt-4 text-center">
+                            <button type="submit" class="kf-btn">
+                                <span>Başvuruyu Gönder</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+            Swal.fire({
+                title: 'Başarılı!',
+                text: '@Html.Raw(TempData["Success"])',
+                icon: 'success',
+                confirmButtonText: 'Tamam',
+                confirmButtonColor: '#4CAF50',
+                background: '#ffffff',
+                color: '#333',
+                timer: 3000,
+                timerProgressBar: true
+            });
+        </script>
+    }
+}

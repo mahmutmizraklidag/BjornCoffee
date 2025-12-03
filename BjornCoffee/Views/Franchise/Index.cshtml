@@ -1,0 +1,212 @@
+﻿@{
+    ViewData["Title"] = "Bayimiz Olun";
+    ViewData["MetaDescription"] = "Bayimiz Olun";
+    ViewData["MetaKeywords"] = "Bayimiz Olun";
+
+}
+<div class="wrapper">
+
+    <!-- Section Contacts Form -->
+    <section class="section kf-contacts-form">
+        <div class="container">
+
+            <div class="kf-reservation-form element-anim-1 scroll-animate" data-animate="active">
+
+                <div class="kf-titles align-center">
+                    <div class="kf-subtitle">
+                        BJORN COFFEE
+                    </div>
+                    <h3 class="kf-title">
+                        İş Ortağımız Olun
+                    </h3>
+                </div>
+
+                <form id="cform" method="post">
+                    <div class="row">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="text" name="Name" id="Name" placeholder="İsim Soyisim" />
+                                <i class="far fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="text" name="Age" id="Age"  placeholder="Yaşınız" />
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="tel" name="Phone" id="Phone" placeholder="Telefon" />
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="email" name="Email" id="Email" placeholder="E-Posta Adresiniz" />
+                                <i class="fas fa-at"></i>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="text" name="Income" id="Income" placeholder="Mevcut Gelir Kaynağınız" />
+                                <i class="fas fa-lira-sign"></i>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+                            <div class="kf-field">
+                                <input type="text" name="InvestmentAmount" id="InvestmentAmount" placeholder="Yatırım Tutarı" />
+                                <i class="fas fa-lira-sign"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-field">
+                                <input type="text" name="FundingSource" id="FundingSource" placeholder="Finansman Kaynaklarınız(Örnek:Kredi, Birikim vb.)" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-field">
+                                <textarea name="Interest" id="Interest" placeholder="Neden Bjørn Coffee Franchise ile ilgileniyorsunuz?"></textarea>
+                            </div>
+                        </div>
+                   
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-field">
+                                <input type="text" name="City" id="City" placeholder="Franchise İstediğiniz İl/İlçe Bİlgisi" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-field">
+                                <input type="text" name="Address" id="Address" placeholder="Adresiniz" />
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-field">
+                                <textarea name="Notes" id="Notes" placeholder="Eklemek İstediğiniz Başka Not Var Mı?"></textarea>
+                            </div>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <div class="kf-bts">
+                                <button type="submit" class="kf-btn">
+                                    <span>Gönder</span>
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Mesaj kutuları -->
+                    <div class="alert alert-success sent-message mt-3 text-center" style="display:none;">Başvurunuz Alındı.</div>
+                    <div class="alert alert-danger error-message mt-3 text-center" style="display:none;"></div>
+                </form>
+               
+
+            </div>
+
+        </div>
+    </section>
+</div>
+<style>
+    /* Ortak tasarım */
+    .alert {
+        display: none;
+        padding: 16px 20px;
+        border-radius: 12px;
+        font-weight: 500;
+        font-size: 16px;
+        letter-spacing: 0.3px;
+        text-align: center;
+        margin-top: 20px;
+        animation: fadeIn 0.4s ease-in-out;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        position: relative;
+        z-index: 9999;
+    }
+
+    /* Başarılı mesaj */
+    .alert-success {
+        background: linear-gradient(135deg, #4CAF50, #66BB6A);
+        color: #fff;
+        border-left: 6px solid #2E7D32;
+    }
+
+    /* Hata mesajı */
+    .alert-danger {
+        background: linear-gradient(135deg, #f44336, #e57373);
+        color: #fff;
+        border-left: 6px solid #c62828;
+    }
+
+    /* Görsel animasyon efekti */
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    /* Fade-out efekti istersen */
+    .fade-out {
+        animation: fadeOut 0.5s ease forwards;
+    }
+
+    @@keyframes fadeOut {
+        to
+
+    {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    }
+</style>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+    $("#cform").submit(function (e) {
+        e.preventDefault();
+
+        var entity = {
+            Name: $("#Name").val(),
+            Age: $("#Age").val(),
+            Phone: $("#Phone").val(),
+            Email: $("#Email").val(),
+            Income: $("#Income").val(),
+            InvestmentAmount: $("#InvestmentAmount").val(),
+            FundingSource: $("#FundingSource").val(),
+            Interest: $("#Interest").val(),
+            City: $("#City").val(),
+            Address: $("#Address").val(),
+            Notes: $("#Notes").val(),
+           
+        };
+
+        $.ajax({
+            method: "POST",
+            url: "/Franchise/Index",
+            dataType: "json",
+            data: entity,
+            success: function (res) {
+                if (res.success) {
+                    $("#cform")[0].reset();
+                    $(".sent-message").show();
+                    $(".error-message").hide();
+                } else {
+                    $(".error-message").show().html(res.message);
+                    $(".sent-message").hide();
+                }
+            },
+            error: function () {
+                $(".error-message").show().html("Sunucu hatası!");
+                $(".sent-message").hide();
+            }
+        });
+    });
+</script>

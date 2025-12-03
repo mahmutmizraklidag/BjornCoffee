@@ -1,0 +1,381 @@
+﻿@using System.Globalization
+@{
+	ViewData["Title"] = string.IsNullOrEmpty(DataRequestModel.SiteSetting.MetaTitle) ? "Anasayfa" : DataRequestModel.SiteSetting.MetaTitle;
+	ViewData["MetaDescription"] = string.IsNullOrEmpty(DataRequestModel.SiteSetting.MetaDescription) ? "Anasayfa Björn Coffee" : DataRequestModel.SiteSetting.MetaDescription;
+	ViewData["MetaKeywords"] = string.IsNullOrEmpty(DataRequestModel.SiteSetting.Keywords) ? "Anasayfa Björn Coffee" : DataRequestModel.SiteSetting.Keywords;
+}
+	<!-- Wrapper -->
+<div class="wrapper">
+
+	<!-- Section Started Slider -->
+	<section class="section kf-started-slider">
+		<div class="swiper-container">
+			<div class="swiper-wrapper">
+				@foreach(var slide in DataRequestModel.Sliders)
+				{
+					<div class="swiper-slide">
+						<div class="kf-started-item">
+							<div class="slide js-parallax" style="background-image: url(img/@slide.Image);"></div>
+							<div class="container">
+								<div class="description align-left element-anim-1">
+									<div class="subtitles">
+										Bjørn Coffee Co.
+									</div>
+									@{
+										var text = slide.Description ?? "";
+										var words = text.Split(' ');
+
+										var half = words.Length / 2;
+
+										var firstLine = string.Join(" ", words.Take(half));
+										var secondLine = string.Join(" ", words.Skip(half));
+									}
+									<h2 class="name text-anim-1" data-splitting="chars">
+										@firstLine <br> @secondLine
+									</h2>
+									<div class="kf-bts">
+										<a asp-controller="About" asp-action="Index" class="kf-btn">
+											<span>Daha Fazla</span>
+											<i class="fas fa-chevron-right"></i>
+										</a>
+										@* <a href="reservation.html" class="kf-btn dark-btn">
+											<span>get delivery</span>
+											<i class="fas fa-chevron-right"></i>
+										</a> *@
+									</div>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				}
+				
+				
+			</div>
+
+			<div class="swiper-button-prev"></div>
+			<div class="swiper-button-next"></div>
+
+		</div>
+	</section>
+
+	<!-- Section About -->
+	<section class="section kf-about section-bg">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-5">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Hakkımızda
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							@DataRequestModel.About.HomeTitle
+						</h3>
+					</div>
+
+					<div class="kf-text element-anim-1 scroll-animate" data-animate="active">
+						<p>
+                            @DataRequestModel.About.HomeDescription
+						</p>
+					</div>
+
+					@* <div class="kf-about-quote element-anim-1 scroll-animate" data-animate="active">
+						<img src="img/@DataRequestModel" alt="" />
+						<div>Quis autem vel eum iure reprehenderit in ealuptate velit esse molestiae</div>
+					</div> *@
+
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-7">
+
+					<div class="kf-about-image element-anim-1 scroll-animate" data-animate="active">
+						<img src="img/@DataRequestModel.About.HomeImage" alt="" />
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section Services -->
+	<section class="section kf-services section-bg">
+		<div class="container">
+
+			<div class="kf-services-items row">
+
+				
+
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+					<div class="kf-services-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image kf-image-hover">
+							<a asp-controller="Product" asp-action="Index" asp-route-id="5"><img src="images/service2.jpg" alt="" /></a>
+						</div>
+						<div class="desc">
+							<div class="icon"><i class="las la-coffee"></i></div>
+							<h5 class="name">Kahve</h5>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+					<div class="kf-services-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image kf-image-hover">
+							<a asp-controller="Product" asp-action="Index" asp-route-id="6"><img src="images/service1.jpg" alt="" /></a>
+						</div>
+						<div class="desc">
+							<div class="icon"><i class="las la-cookie"></i></div>
+							<h5 class="name">Yiyecekler</h5>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+					<div class="kf-services-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image kf-image-hover">
+							<a asp-controller="Product" asp-action="Index" asp-route-id="7"><img src="images/service3.jpg" alt="" /></a>
+						</div>
+						<div class="desc">
+							<div class="icon"><i class="las la-glass-whiskey"></i></div>
+							<h5 class="name">Soğuk İçecekler</h5>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+
+	<!-- Section Choose -->
+	<section class="section kf-choose section-bg">
+		<div class="container">
+			<div class="kf-parallax-icon pi-1" data-jarallax-element="-60">
+				<div class="p-icon" style="background-image: url(images/parallax_icon1.png);"></div>
+			</div>
+			<div class="kf-parallax-icon pi-2" data-jarallax-element="-80">
+				<div class="p-icon" style="background-image: url(images/parallax_icon2.png);"></div>
+			</div>
+			<div class="kf-parallax-icon pi-3" data-jarallax-element="-40">
+				<div class="p-icon" style="background-image: url(images/parallax_icon3.png);"></div>
+			</div>
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6">
+
+					<div class="kf-choose-image element-anim-1 scroll-animate" data-animate="active">
+						<img src="img/cta.png" alt="" />
+					</div>
+
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-5 offset-lg-1 align-self-center">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Neden Bjørn Coffee?
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Doğal ve Nitelikli Kahve Deneyimi İçin Doğru Adres
+						</h3>
+					</div>
+
+					<div class="kf-text element-anim-1 scroll-animate" data-animate="active">
+						<p>
+							Björn Coffee olarak; özenle seçilmiş kahve çekirdekleri, doğal kavurma teknikleri
+							ve benzersiz aroma dengesiyle her fincanda özel bir deneyim sunuyoruz.
+							Kaliteye verdiğimiz önem sayesinde kahve tutkunlarının vazgeçilmez buluşma
+							noktası haline geldik.
+						</p>
+					</div>
+
+					<div class="kf-choose-list">
+						<ul>
+							<li class="element-anim-1 scroll-animate" data-animate="active">
+								<div class="icon">
+									<img src="images/choose_icon1.png" alt="" />
+								</div>
+								<div class="desc">
+									<h5 class="name">Özenle Seçilmiş Kahve Çekirdekleri</h5>
+									<div class="subname">Her biri titizlikle seçilen yüksek kaliteli çekirdekler, taptaze bir kahve deneyimi yaşatır.</div>
+								</div>
+							</li>
+							<li class="element-anim-1 scroll-animate" data-animate="active">
+								<div class="icon">
+									<img src="images/choose_icon2.png" alt="" />
+								</div>
+								<div class="desc">
+									<h5 class="name">Yüksek Kalite Standartları</h5>
+									<div class="subname">Üretimden servise kadar her aşamada kalite ve hijyen standartlarına bağlı kalıyoruz.</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+					@* <a href="about.html" class="kf-btn element-anim-1 scroll-animate" data-animate="active">
+						<span>explore more</span>
+						<i class="fas fa-chevron-right"></i>
+					</a> *@
+
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section Grid Carousel -->
+	<section class="section kf-grid-carousel" style="padding:50px 0;">
+		<div>
+			<h2 style="text-align:center">Şubelerimiz</h2>
+		</div>
+		<div class="container">
+			<div class="swiper-container">
+				<div class="swiper-wrapper">
+					@foreach (var item in DataRequestModel.Branches)
+					{
+						<div class="swiper-slide">
+							<div class="slide-item branch-card element-anim-1 scroll-animate" data-animate="active">
+								<div class="branch-content">
+									<h5 class="branch-title">@item.Name</h5>
+									<p class="branch-address">@item.Address</p>
+								</div>
+							</div>
+						</div>
+					}
+				</div>
+			</div>
+		</div>
+	</section>
+	<style>
+		.branch-card {
+			background: #018036;
+			border-radius: 14px;
+			padding: 40px 20px;
+			height: 220px;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			text-align: center;
+			color: #fff;
+			transition: 0.3s ease;
+		}
+
+			.branch-card:hover {
+				background: #016a2c;
+			}
+
+		.branch-title {
+			font-size: 22px;
+			font-weight: 700;
+			margin-bottom: 8px;
+		}
+
+		.branch-address {
+			font-size: 14px;
+			opacity: 0.9;
+		}
+	</style>
+
+	@*Eski karusel yapısı*@
+@* 	<section class="section kf-grid-carousel">
+		<div>
+			<h2 style="text-align:center">Şubelerimiz</h2>
+		</div>
+		<div class="container">
+			<div class="swiper-container">
+				<div class="swiper-wrapper">
+					@foreach (var item in DataRequestModel.Branches)
+					{
+						<div class="swiper-slide">
+
+							<div class="slide-item element-anim-1 scroll-animate" data-animate="active">
+								<div class="image kf-image-hover">
+									<a href="img/@item.Image" class="has-popup-image"><img src="img/@item.Image" alt="@item.Name" /></a>
+								</div>
+								<div class="desc">
+									<h5 class="name">@item.Name</h5>
+									<p>@item.Address</p>
+								</div>
+							</div>
+
+						</div>
+					}
+
+
+				</div>
+			</div>
+		</div>
+	</section> *@
+
+	<!-- Section Latest Blog -->
+	<section class="section kf-latest-blog section-bg">
+		<div class="container">
+
+			<div class="kf-titles align-center">
+				<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+					Bjørn Coffee
+				</div>
+				<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+					Son Yazılarmız
+				</h3>
+			</div>
+
+			<div class="kf-blog-grid-items row">
+				@foreach(var blog in DataRequestModel.Blogs)
+				{
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+						<div class="kf-blog-grid-item element-anim-1 scroll-animate" data-animate="active">
+							<div class="image kf-image-hover">
+								<a asp-controller="Blog" asp-action="Detail" asp-route-slug="@blog.Slug"><img src="img/@blog.Image" alt="@blog.Title" /></a>
+							</div>
+							<div class="desc">
+								<h5 class="name">@blog.Title</h5>
+								<div class="kf-date"><i class="far fa-calendar-alt"></i>@blog.CreatedAt.ToString("D", new CultureInfo("tr-TR"))</div>
+
+							</div>
+						</div>
+					</div>
+				}
+			
+
+				
+
+			</div>
+
+			<div class="align-center">
+
+				<a asp-controller="Blog" asp-action="Index" class="kf-btn element-anim-1 scroll-animate" data-animate="active">
+					<span>Tümünü Gör</span>
+					<i class="fas fa-chevron-right"></i>
+				</a>
+
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section CTA -->
+	<section class="section kf-cta kf-parallax mt-5" style="background-image: url(img/cta_bg.png);">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee’de Yeriniz Hazır
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Aileniz ve arkadaşlarınızla rahat bir ortamda buluşun.
+						</h3>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+</div>

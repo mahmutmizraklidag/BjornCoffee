@@ -1,0 +1,153 @@
+﻿@model SiteSetting
+
+@{
+    ViewData["Title"] = "Site Ayarını Düzenle";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="bi bi-pencil-square me-2"></i> Site Ayarını Düzenle</h5>
+                    <a asp-action="Index" class="btn btn-light btn-sm">
+                        <i class="bi bi-arrow-left"></i> Listeye Dön
+                    </a>
+                </div>
+
+                <div class="card-body">
+                    <form asp-action="Edit" enctype="multipart/form-data">
+                        <input type="hidden" asp-for="Id" />
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label fw-semibold"></label>
+                                <input asp-for="Phone" class="form-control" placeholder="Telefon" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold"></label>
+                                <input asp-for="Email" class="form-control" placeholder="E-posta" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label fw-semibold"></label>
+                                <input asp-for="Address" class="form-control" placeholder="Adres" />
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Facebook" class="form-label fw-semibold"></label>
+                                <input asp-for="Facebook" class="form-control" placeholder="Facebook linki" />
+                                <span asp-validation-for="Facebook" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Instagram" class="form-label fw-semibold"></label>
+                                <input asp-for="Instagram" class="form-control" placeholder="Instagram linki" />
+                                <span asp-validation-for="Instagram" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Twitter" class="form-label fw-semibold"></label>
+                                <input asp-for="Twitter" class="form-control" placeholder="Twitter linki" />
+                                <span asp-validation-for="Twitter" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="LinkedIn" class="form-label fw-semibold"></label>
+                                <input asp-for="LinkedIn" class="form-control" placeholder="LinkedIn linki" />
+                                <span asp-validation-for="LinkedIn" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="YouTube" class="form-label fw-semibold"></label>
+                                <input asp-for="YouTube" class="form-control" placeholder="YouTube linki" />
+                                <span asp-validation-for="YouTube" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Logo" class="form-label fw-semibold"></label>
+                                <input asp-for="Logo" class="form-control" type="file" />
+                                <span asp-validation-for="Logo" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SmtpServer" class="form-label fw-semibold"></label>
+                                <input asp-for="SmtpServer" class="form-control" placeholder="SMTP Sunucusu" />
+                                <span asp-validation-for="SmtpServer" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SmtpPort" class="form-label fw-semibold"></label>
+                                <input asp-for="SmtpPort" class="form-control" placeholder="SMTP Portu" />
+                                <span asp-validation-for="SmtpPort" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="SmtpEmail" class="form-label fw-semibold"></label>
+                                <input asp-for="SmtpEmail" class="form-control" placeholder="SMTP Gönderen Mail" />
+                                <span asp-validation-for="SmtpEmail" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="EmailPassword" class="form-label fw-semibold"></label>
+                                <input asp-for="EmailPassword" class="form-control" placeholder="Mail Şifresi" />
+                                <span asp-validation-for="EmailPassword" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="InfoMail" class="form-label fw-semibold"></label>
+                                <input asp-for="InfoMail" class="form-control" placeholder="Bilgilendirme alacak mailler" />
+                                <span asp-validation-for="InfoMail" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Keywords" class="form-label fw-semibold"></label>
+                                <input asp-for="Keywords" class="form-control" placeholder="Anahtar kelimeler" />
+                                <span asp-validation-for="Keywords" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="MetaTitle" class="form-label fw-semibold"></label>
+                                <input asp-for="MetaTitle" class="form-control" placeholder="Meta başlık" />
+                                <span asp-validation-for="MetaTitle" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="MetaDescription" class="form-label fw-semibold"></label>
+                                <textarea asp-for="MetaDescription" class="form-control" rows="2" placeholder="Meta açıklama"></textarea>
+                                <span asp-validation-for="MetaDescription" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label asp-for="Language" class="form-label fw-semibold"></label>
+                                <select asp-for="Language" class="form-select" asp-items="Html.GetEnumSelectList<Language>()"></select>
+                                <span asp-validation-for="Language" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-4">
+                            <button type="submit" class="btn btn-primary px-4 me-2">
+                                <i class="bi bi-save me-1"></i> Güncelle
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4">
+                                <i class="bi bi-x-circle me-1"></i> Vazgeç
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,250 @@
+﻿@model IEnumerable<Branches>
+@{
+    ViewData["Title"] = "Şubelerimiz";
+    ViewData["MetaDescription"] = "Björn Coffee Şubelerimiz";
+    ViewData["MetaKeywords"] = "Bjorn Coffee";
+
+}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #090c0f;
+        color: #fff;
+        overflow-x: hidden;
+    }
+
+    .wrapper {
+        width: 90%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 0;
+        margin-top: 5rem;
+    }
+
+    h1 {
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+        font-size: 2.8rem;
+        margin-bottom: 40px;
+        letter-spacing: 1px;
+    }
+
+    /* Tabs */
+    .branch-tabs {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+    .branch-tab {
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        background: linear-gradient(145deg, #0c1115, #10161a);
+        color: #cfcfcf;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        cursor: pointer;
+        transition: all 0.35s ease;
+        backdrop-filter: blur(6px);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .branch-tab::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #018036, #00a94a);
+            opacity: 0;
+            z-index: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .branch-tab:hover::before {
+            opacity: 0.15;
+        }
+
+        .branch-tab.active {
+            color: #fff;
+            background: linear-gradient(90deg, #018036, #00a94a);
+            box-shadow: 0 0 20px rgba(1, 128, 54, 0.5);
+            transform: translateY(-3px);
+            border: none;
+        }
+
+        .branch-tab:hover {
+            transform: translateY(-3px);
+        }
+
+    /* Branch content */
+    .branch-content {
+        display: none;
+        animation: fadeIn 0.6s ease;
+    }
+
+        .branch-content.active {
+            display: block;
+        }
+
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .branch-card {
+        background: linear-gradient(145deg, #0c1115, #10161a);
+        border-radius: 18px;
+        padding: 40px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 30px;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.05);
+        transition: all 0.3s ease;
+    }
+
+        .branch-card:hover {
+            box-shadow: 0 0 40px rgba(1, 128, 54, 0.15);
+        }
+
+    .branch-info {
+        flex: 1 1 45%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+    }
+
+        .branch-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+            color: #018036;
+            font-weight: 600;
+        }
+
+        .branch-info p {
+            margin: 5px 0;
+            color: #bcbcbc;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .branch-info i {
+            color: #018036;
+            margin-right: 10px;
+            font-size: 1.1rem;
+        }
+
+    iframe {
+        flex: 1 1 50%;
+        border: none;
+        border-radius: 14px;
+        height: 320px;
+        min-width: 300px;
+        box-shadow: 0 0 25px rgba(1, 128, 54, 0.08);
+        transition: transform 0.3s ease;
+    }
+
+        iframe:hover {
+            transform: scale(1.02);
+        }
+
+    @@media (max-width: 768px) {
+        .branch-card
+
+    {
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    iframe {
+        height: 250px;
+    }
+
+    .branch-tab {
+        font-size: 0.9rem;
+        padding: 10px 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    }
+</style>
+
+<div class="wrapper">
+    <h1>Şubelerimiz</h1>
+    <div class="branch-tabs">
+        @{
+            var index = 0;
+        }
+    @foreach(var item in Model)
+    {
+            var isActive = index == 0 ? "active" : "";
+            <div class="branch-tab @isActive" data-target="#@item.Name">@item.Name</div>
+            index++;
+    }
+    <!-- Tabs -->
+   
+    </div>
+    @{
+        var index2 = 0;
+    }
+    @foreach(var item in Model)
+    {
+        var isActive = index2 == 0 ? "active" : "";
+        <div id="@item.Name" class="branch-content @isActive">
+            <div class="branch-card">
+                <div class="branch-info">
+                    <h3>@item.Name Şubesi</h3>
+                    <p><i class="fa-solid fa-location-dot"></i>@item.Address</p>
+                    <p><i class="fa-solid fa-phone"></i>@item.Phone</p>
+                    <p><i class="fa-solid fa-envelope"></i>@item.Email</p>
+                    <p><i class="fa-solid fa-clock"></i>08:00 - 22:00</p>
+                </div>
+                <iframe src="@item.mapLink"></iframe>
+            </div>
+        </div>
+        index2++;
+    }
+    <!-- İstanbul -->
+   
+
+    
+</div>
+<script>
+    const tabs = document.querySelectorAll('.branch-tab');
+    const contents = document.querySelectorAll('.branch-content');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+
+        contents.forEach(c => c.classList.remove('active'));
+        document.querySelector(tab.dataset.target).classList.add('active');
+      });
+    });
+</script>

@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <title>@ViewData["Title"] | Björn Coffee</title>
+    <meta name="description" content="@ViewData["MetaDescription"]" />
+    <meta name="keywords" content="@ViewData["MetaKeywords"]" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="HandheldFriendly" content="true">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@400;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- BEGIN CSS STYLES -->
+    <link rel="stylesheet" href="@Url.Content("~/styles/bootstrap.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/fonts/font-awesome/css/font-awesome.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/fonts/font-awesome/css/line-awesome.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/styles/animate.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/styles/magnific-popup.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/styles/splitting.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/styles/swiper.css")" type="text/css" media="all" />
+    <link rel="stylesheet" href="@Url.Content("~/style.css")" type="text/css" media="all" />
+
+
+    <!-- END CSS STYLES -->
+    <!-- FAVICONS - LIGHT THEME -->
+    <link rel="apple-touch-icon" href="@Url.Content("~/images/fav/light-apple-touch-icon.png")" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="192x192" href="@Url.Content("~/images/fav/light-android-chrome-192x192.png")" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content("~/images/fav/light-android-chrome-512x512.png")" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/images/fav/light-favicon-32x32.png")" media="(prefers-color-scheme: light)">
+    <link rel="icon" type="image/png" sizes="16x16" href="@Url.Content("~/images/fav/light-favicon-16x16.png")" media="(prefers-color-scheme: light)">
+    <link rel="manifest" href="@Url.Content("~/images/fav/site.webmanifest")" media="(prefers-color-scheme: light)">
+    <link rel="shortcut icon" href="@Url.Content("~/images/fav/light-favicon.ico")" media="(prefers-color-scheme: light)">
+
+    <!-- FAVICONS - DARK THEME -->
+    <link rel="apple-touch-icon" href="@Url.Content("~/images/fav/dark-apple-touch-icon.png")" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="192x192" href="@Url.Content("~/images/fav/dark-android-chrome-192x192.png")" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="512x512" href="@Url.Content("~/images/fav/dark-android-chrome-512x512.png")" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="32x32" href="@Url.Content("~/images/fav/dark-favicon-32x32.png")" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" sizes="16x16" href="@Url.Content("~/images/fav/dark-favicon-16x16.png")" media="(prefers-color-scheme: dark)">
+    <link rel="manifest" href="@Url.Content("~/images/fav/site.webmanifest")" media="(prefers-color-scheme: dark)">
+    <link rel="shortcut icon" href="@Url.Content("~/images/fav/dark-favicon.ico")" media="(prefers-color-scheme: dark)">
+</head>
+<body>
+
+    <div class="bg">
+        @await Component.InvokeAsync("Navbar")
+            @RenderBody()
+        @await Component.InvokeAsync("Footer")
+    </div>
+
+
+    <!-- Scripts -->
+    <script src="@Url.Content("~/js/jquery.min.js")"></script>
+    <script src="@Url.Content("~/js/jquery.validate.min.js")"></script>
+    <script src="@Url.Content("~/js/bootstrap.js")"></script>
+    <script src="@Url.Content("~/js/swiper.js")"></script>
+    <script src="@Url.Content("~/js/splitting.js")"></script>
+    <script src="@Url.Content("~/js/jquery.paroller.min.js")"></script>
+    <script src="@Url.Content("~/js/parallax.js")"></script>
+    <script src="@Url.Content("~/js/magnific-popup.js")"></script>
+    <script src="@Url.Content("~/js/imagesloaded.pkgd.js")"></script>
+    <script src="@Url.Content("~/js/isotope.pkgd.js")"></script>
+    <script src="@Url.Content("~/js/jquery.scrolla.js")"></script>
+    <script src="@Url.Content("~/js/skrollr.js")"></script>
+    <script src="@Url.Content("~/js/common.js")"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

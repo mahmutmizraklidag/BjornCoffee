@@ -1,0 +1,259 @@
+﻿@{
+	ViewData["Title"] = "İletişim";
+	ViewData["MetaDescription"] = "Bizimle iletişime geçin";
+	ViewData["MetaKeywords"] = "";
+
+}
+	<!-- Wrapper -->
+<div class="wrapper">
+
+	<!-- Section Started Inner -->
+	<section class="section kf-started-inner">
+		<div class="kf-parallax-bg js-parallax" style="background-image: url(img/bread.png);"></div>
+		<div class="container">
+
+			<h1 class="kf-h-title text-anim-1 scroll-animate" data-splitting="chars" data-animate="active">
+				İletişim
+			</h1>
+
+		</div>
+	</section>
+
+	<!-- Section Contacts Info -->
+	<section class="section kf-contacts-info">
+		<div class="container">
+
+			<div class="kf-contacts-items row">
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 align-center">
+					<div class="kf-contacts-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<!--<img src="images/contact_icon1.png" alt="" />-->
+							<i class="las la-map-marked-alt"></i>
+						</div>
+						<div class="desc">
+							<h5 class="name">Lokasyon</h5>
+							<ul>
+								<li>@DataRequestModel.SiteSetting.Address</li>
+								<li>@DataRequestModel.SiteSetting.Address</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 align-center">
+					<div class="kf-contacts-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<!--<img src="images/contact_icon2.png" alt="" />-->
+							<i class="las la-envelope-open-text"></i>
+						</div>
+						<div class="desc">
+							<h5 class="name">E-mail</h5>
+							<ul>
+								<li>@DataRequestModel.SiteSetting.Email</li>
+								<li>@DataRequestModel.SiteSetting.Email</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-4 align-center">
+					<div class="kf-contacts-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<!--<img src="images/contact_icon3.png" alt="" />-->
+							<i class="las la-headset"></i>
+						</div>
+						<div class="desc">
+							<h5 class="name">Telefon</h5>
+							<ul>
+								<li>@DataRequestModel.SiteSetting.Phone</li>
+								<li>@DataRequestModel.SiteSetting.Phone</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section Contacts Form -->
+	<section class="section kf-contacts-form">
+		<div class="container">
+
+			<div class="kf-reservation-form element-anim-1 scroll-animate" data-animate="active">
+
+				<div class="kf-titles align-center">
+					<div class="kf-subtitle">
+						İletişim
+					</div>
+					<h3 class="kf-title">
+						Bize Ulaşın
+					</h3>
+				</div>
+
+				<form id="iletisimFormu" method="post">
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+							<div class="kf-field">
+								<input type="text" name="Name" id="Name" placeholder="Adınız" />
+								<i class="far fa-user"></i>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+							<div class="kf-field">
+								<input type="email" name="Email" id="Email" placeholder="Email" />
+								<i class="fas fa-at"></i>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-4">
+							<div class="kf-field">
+								<input type="tel" name="Phone" id="Phone" placeholder="Telefon" />
+								<i class="fas fa-mobile-alt"></i>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+							<div class="kf-field">
+								<input type="text" name="Subject" id="Subject" placeholder="Konu" />
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+							<div class="kf-field">
+								<textarea name="Message" id="Message" placeholder="Mesajınız..."></textarea>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+							<div class="kf-bts">
+								<button type="submit" class="kf-btn">
+									<span>Gönder</span>
+									<i class="fas fa-chevron-right"></i>
+								</button>
+							</div>
+						</div>
+					</div>
+					<!-- Mesaj kutuları -->
+					<div class="alert alert-success sent-message mt-3 text-center" style="display:none;">Mesajınız Alındı.</div>
+					<div class="alert alert-danger error-message mt-3 text-center" style="display:none;"></div>
+				</form>
+				
+
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section CTA -->
+	<section class="section kf-cta kf-parallax" style="background-image: url('@Url.Content("~/img/cta_bg.png")');">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee’de Yeriniz Hazır
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Aileniz ve arkadaşlarınızla rahat bir ortamda buluşun.
+						</h3>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+</div>
+<style>
+	/* Ortak tasarım */
+	.alert {
+		display: none;
+		padding: 16px 20px;
+		border-radius: 12px;
+		font-weight: 500;
+		font-size: 16px;
+		letter-spacing: 0.3px;
+		text-align: center;
+		margin-top: 20px;
+		animation: fadeIn 0.4s ease-in-out;
+		box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+		position: relative;
+		z-index: 9999;
+	}
+
+	/* Başarılı mesaj */
+	.alert-success {
+		background: linear-gradient(135deg, #4CAF50, #66BB6A);
+		color: #fff;
+		border-left: 6px solid #2E7D32;
+	}
+
+	/* Hata mesajı */
+	.alert-danger {
+		background: linear-gradient(135deg, #f44336, #e57373);
+		color: #fff;
+		border-left: 6px solid #c62828;
+	}
+
+	/* Görsel animasyon efekti */
+	@@keyframes fadeIn {
+		from {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	/* Fade-out efekti istersen */
+	.fade-out {
+		animation: fadeOut 0.5s ease forwards;
+	}
+
+	@@keyframes fadeOut {
+		to {
+			opacity: 0;
+			transform: translateY(-10px);
+		}
+	}
+</style>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script>
+	$("#iletisimFormu").submit(function (e) {
+		e.preventDefault();
+
+		var entity = {
+			Name: $("#Name").val(),
+			Phone: $("#Phone").val(),
+			Email: $("#Email").val(),
+			Subject: $("#Subject").val(),
+			Message: $("#Message").val()
+		};
+
+		$.ajax({
+			method: "POST",
+			url: "/Contact/Index",
+			dataType: "json",
+			data: entity,
+			success: function (res) {
+				if (res.success) {
+					$("#iletisimFormu")[0].reset();
+					$(".sent-message").show();
+					$(".error-message").hide();
+				} else {
+					$(".error-message").show().html(res.message);
+					$(".sent-message").hide();
+				}
+			},
+			error: function () {
+				$(".error-message").show().html("Sunucu hatası!");
+				$(".sent-message").hide();
+			}
+		});
+	});
+</script>

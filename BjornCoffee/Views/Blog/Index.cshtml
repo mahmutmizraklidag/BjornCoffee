@@ -1,0 +1,88 @@
+﻿@using System.Globalization
+@model IEnumerable<Blog>
+@{
+	ViewData["Title"] = "Blog";
+	ViewData["MetaDescription"] = "Blog Yazılarımıza Göz Atın";
+	ViewData["MetaKeywords"] = "Björn Coffee";
+
+}
+<!-- Wrapper -->
+<div class="wrapper">
+
+	<!-- Section Started Inner -->
+	<section class="section kf-started-inner">
+		<div class="kf-parallax-bg js-parallax" style="background-image: url(img/bread.png);"></div>
+		<div class="container">
+
+			<h1 class="kf-h-title text-anim-1 scroll-animate" data-splitting="chars" data-animate="active">
+				Blog
+			</h1>
+
+		</div>
+	</section>
+
+	<!-- Section Latest Blog -->
+	<section class="section kf-latest-blog">
+		<div class="container">
+
+			<div class="kf-titles align-center">
+				<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+					Bjørn Coffee
+				</div>
+				<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+					Son Yazılarımız
+				</h3>
+			</div>
+
+			<div class="kf-blog-grid-items row">
+				@foreach(var item in Model)
+				{
+					<div class="col-xs-12 col-sm-12 col-md-6 col-lg-4">
+						<div class="kf-blog-grid-item element-anim-1 scroll-animate" data-animate="active">
+							<div class="image kf-image-hover">
+								<a asp-controller="Blog" asp-action="Detail" asp-route-slug="@item.Slug"><img src="img/@item.Image" alt="" /></a>
+							</div>
+							<div class="desc">
+								<h5 class="name">@item.Title</h5>
+								<div class="kf-date"><i class="far fa-calendar-alt"></i>  @item.CreatedAt.ToString("D", new CultureInfo("tr-TR"))</div>
+							</div>
+						</div>
+					</div>
+				}
+			
+
+				
+
+			</div>
+
+			
+
+		</div>
+	</section>
+
+	<!-- Section CTA -->
+	<section class="section kf-cta kf-parallax" style="background-image: url('@Url.Content("~/img/cta_bg.png")');">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee’de Yeriniz Hazır
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Aileniz ve arkadaşlarınızla rahat bir ortamda buluşun.
+						</h3>
+					</div>
+
+				</div>
+				
+			</div>
+
+		</div>
+	</section>
+
+
+
+</div>

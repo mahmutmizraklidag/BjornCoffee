@@ -1,0 +1,139 @@
+﻿@using System.Globalization
+@model Blog
+@{
+	ViewData["Title"] = string.IsNullOrEmpty(Model.MetaTitle) ? "Blog" : Model.MetaTitle;
+	ViewData["MetaDescription"] = string.IsNullOrEmpty(Model.MetaDescription) ? DataRequestModel.SiteSetting.MetaDescription : Model.MetaDescription;
+	ViewData["MetaKeywords"] = string.IsNullOrEmpty(Model.Keywords) ? DataRequestModel.SiteSetting.Keywords : Model.Keywords;
+
+}
+<!-- Wrapper -->
+<div class="wrapper">
+
+	<!-- Section Archive Started -->
+	<section class="section kf-archive-started">
+		<div class="container">
+
+			<div class="kf-titles">
+				<div class="kf-date element-anim-1 scroll-animate" data-animate="active">
+					@Model.CreatedAt.ToString("D", new CultureInfo("tr-TR")) 
+				</div>
+				<h1 class="kf-p-title text-anim-1 scroll-animate" data-splitting="words" data-animate="active">
+                    @Model.Title
+				</h1>
+			</div>
+
+		</div>
+
+		@* <div class="kf-archive-image element-anim-1 scroll-animate" data-animate="active" style="background-image: url('@Url.Content("~/images/latest_blog3.jpg")');"></div> *@
+
+	</section>
+
+	<!-- Section Archive -->
+	<section class="section kf-archive">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8 offset-lg-2">
+
+					<div class="post-content element-anim-1 scroll-animate" data-animate="active">
+						<img src="@Url.Content("~/img/"+Model.Image)" alt="" />
+                        @Html.Raw(Model.Description)
+						
+					</div>
+
+					
+
+				
+
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section CTA -->
+	<!-- Section CTA -->
+	<section class="section kf-cta kf-parallax mt-5" style="background-image: url('@Url.Content("~/images/cta_bg.jpg")');
+">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee’de Yeriniz Hazır
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Aileniz ve arkadaşlarınızla rahat bir ortamda buluşun.
+						</h3>
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+
+	<!-- Section Brands -->
+	@* <div class="section kf-brands">
+		<div class="container">
+
+			<div class="kf-brands-items row">
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="@Url.Content("~/images/brand1.png")" alt="" />
+
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/brand2.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/brand3.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/brand4.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/brand5.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-4 col-lg-2">
+					<div class="kf-brands-item element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/brand6.png" alt="" />
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+
+</div> *@

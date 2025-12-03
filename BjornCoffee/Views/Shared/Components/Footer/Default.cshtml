@@ -1,0 +1,114 @@
+﻿
+<!-- Footer -->
+<div class="kf-footer">
+	<div class="container">
+		<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+
+				<!-- logo -->
+				<div class="kf-logo element-anim-1 scroll-animate" data-animate="active">
+					<a href="index.html"><img src="img/@DataRequestModel.SiteSetting.Logo" alt="" /></a>
+				</div>
+
+			</div>
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+
+				<!-- quick links -->
+				<div class="kf-f-hours element-anim-1 scroll-animate" data-animate="active">
+					<h5 style="color:#018036;">Hızlı Linkler</h5>
+					<ul>
+						<li>
+							<a asp-controller="About" asp-action="Index">Hakkımızda</a>
+						</li>
+						<li>
+							<a asp-controller="Product" asp-action="Index">Ürünlerimiz</a>
+						</li>
+						<li>
+							<a asp-controller="Branches" asp-action="Index">Şubelerimiz</a>
+						</li>
+						<li>
+							<a asp-controller="Franchise" asp-action="Index">Bayimiz Ol</a>
+						</li>
+						<li>
+							<a asp-controller="Career" asp-action="Index">Kariyer</a>
+						</li>
+						<li>
+							<a asp-controller="Contact" asp-action="Index">İletişim</a>
+						</li>
+						<li>
+							
+						</li>
+					
+						
+					</ul>
+				</div>
+
+
+			</div>
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+
+				<!-- contact -->
+				<div class="kf-f-contact element-anim-1 scroll-animate" data-animate="active">
+					<h5 style="color:#018036;">Bizimle İletişime Geçin</h5>
+					<ul>
+						<li>
+							<i class="las la-map-marker"></i>
+							<em>Lokasyon :</em>
+							@DataRequestModel.SiteSetting.Address
+						</li>
+						<li>
+							<i class="las la-envelope-open-text"></i>
+							<em>Email :</em>
+							@DataRequestModel.SiteSetting.Email
+						</li>
+						<li>
+							<i class="las la-phone"></i>
+							<em>Telefon :</em>
+							@DataRequestModel.SiteSetting.Phone
+						</li>
+					</ul>
+				</div>
+
+			</div>
+			<style>
+				.kf-h-social a {
+					font-size: 22px !important; /* ikon boyutu */
+					color: #ffffff !important; /* varsayılan renk (istersen değiştir) */
+					margin: 0 8px !important;
+					transition: 0.3s ease !important;
+				}
+
+					.kf-h-social a:hover {
+						color: #018036 !important; /* hover rengi */
+						transform: scale(1.2) !important; /* hafif büyüme efekti */
+					}
+			</style>
+			<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+
+				<!-- social -->
+				<div class="kf-f-social element-anim-1 scroll-animate" data-animate="active">
+					<h5 style="color:#018036;">Sosyal Medya</h5>
+					<div class="kf-h-social">
+						<a href="@DataRequestModel.SiteSetting.Facebook" target="blank"><i class="fab fa-facebook-f"></i></a>
+						<a href="@DataRequestModel.SiteSetting.Twitter" target="blank"><i class="fab fa-twitter"></i></a>
+						<a href="@DataRequestModel.SiteSetting.Instagram" target="blank"><i class="fab fa-instagram"></i></a>
+						<a href="@DataRequestModel.SiteSetting.YouTube" target="blank"><i class="fab fa-youtube"></i></a>
+					</div>
+				</div>
+
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 align-center">
+
+				<!-- copyright -->
+				<div class="kf-copyright element-anim-1 scroll-animate" data-animate="active">
+					Copyright © 2025 <a href="https://www.ideiocreative.com" target="_blank">İdeio Creative</a>. All Rights Reserved.
+				</div>
+
+
+
+			</div>
+		</div>
+	</div>
+</div>

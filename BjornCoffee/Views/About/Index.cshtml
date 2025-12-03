@@ -1,0 +1,184 @@
+﻿@{
+	ViewData["Title"] = string.IsNullOrEmpty(DataRequestModel.About.MetaTitle) ? "Hakkımızda" : DataRequestModel.About.MetaTitle;
+	ViewData["MetaDescription"] = string.IsNullOrEmpty(DataRequestModel.About.MetaDescription) ? DataRequestModel.SiteSetting.MetaDescription : DataRequestModel.About.MetaDescription;
+	ViewData["MetaKeywords"] = string.IsNullOrEmpty(DataRequestModel.About.Keywords) ? DataRequestModel.SiteSetting.Keywords : DataRequestModel.About.Keywords;
+}
+<!-- Wrapper -->
+<div class="wrapper">
+
+	<!-- Section Started Inner -->
+	<section class="section kf-started-inner">
+		<div class="kf-parallax-bg js-parallax" style="background-image: url(img/bread.png);"></div>
+		<div class="container">
+
+			<h1 class="kf-h-title text-anim-1 scroll-animate" data-splitting="chars" data-animate="active">
+				Hakkımızda
+			</h1>
+
+		</div>
+	</section>
+
+	<!-- Section About-2 -->
+	<section class="section kf-choose kf-choose-2">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-5 align-self-center">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee Hakkında
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							@DataRequestModel.About.Title
+						</h3>
+					</div>
+
+					<div class="kf-text element-anim-1 scroll-animate" data-animate="active">
+						<p>
+                            @Html.Raw(DataRequestModel.About.Description)
+						</p>
+					</div>
+
+					<div class="kf-choose-list">
+						<ul>
+							<li class="element-anim-1 scroll-animate" data-animate="active">
+								<div class="icon">
+									<img src="images/choose_icon1.png" alt="" />
+								</div>
+								<div class="desc">
+									<h5 class="name">Doğal Lezzetin Saf Hâli</h5>
+									<div class="subname">Her yudumda özenle seçilmiş çekirdeklerin benzersiz aroması.</div>
+								</div>
+							</li>
+							<li class="element-anim-1 scroll-animate" data-animate="active">
+								<div class="icon">
+									<img src="images/choose_icon2.png" alt="" />
+								</div>
+								<div class="desc">
+									<h5 class="name">%100 Doğal Kahve</h5>
+									<div class="subname">Her fincanda tazelik, her yudumda saf aroma.</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+					@* <a href="menu-coffee.html" class="kf-btn element-anim-1 scroll-animate" data-animate="active">
+						<span>our menu</span>
+						<i class="fas fa-chevron-right"></i>
+					</a>
+ *@
+				</div>
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-6 offset-lg-1">
+
+					<div class="kf-choose-image element-anim-1 scroll-animate" data-animate="active">
+						<img src="img/@DataRequestModel.About.Image" alt="" />
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+	</section>
+
+
+
+	<!-- Section Video -->
+
+@* 	<section class="section kf-video">
+		<div class="container">
+
+			<div class="kf-video-item kf-image-hover element-anim-1 scroll-animate" style="background-image: url(images/video_bg.jpg);" data-animate="active">
+				<iframe class="js-video-iframe" data-src="https://www.youtube.com/embed/Gu6z6kIukgg?showinfo=0&rel=0&autoplay=1"></iframe>
+				<div class="play"><i class="fas fa-play"></i></div>
+			</div>
+
+		</div>
+	</section> *@
+
+	<!-- Section Services-2 -->
+	@* <section class="section kf-services">
+		<div class="container">
+
+			<div class="kf-services-items-2 row">
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+					<div class="kf-services-item-2 element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/service_icon1.png" alt="" />
+						</div>
+						<div class="desc">
+							<h5 class="name">Birthday Cakes</h5>
+							<div class="subname">Sed ut perspiciatis unde</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+					<div class="kf-services-item-2 element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/service_icon2.png" alt="" />
+						</div>
+						<div class="desc">
+							<h5 class="name">Fresh Foods</h5>
+							<div class="subname">Sed ut perspiciatis unde</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+					<div class="kf-services-item-2 element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/service_icon3.png" alt="" />
+						</div>
+						<div class="desc">
+							<h5 class="name">Skills Chefs</h5>
+							<div class="subname">Sed ut perspiciatis unde</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+					<div class="kf-services-item-2 element-anim-1 scroll-animate" data-animate="active">
+						<div class="image">
+							<img src="images/service_icon4.png" alt="" />
+						</div>
+						<div class="desc">
+							<h5 class="name">Organic Juice</h5>
+							<div class="subname">Sed ut perspiciatis unde</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</section>
+ *@
+
+
+
+	<!-- Section CTA -->
+	<section class="section kf-cta kf-parallax mt-5" style="background-image: url('@Url.Content("~/img/cta_bg.png")');">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-8">
+
+					<div class="kf-titles">
+						<div class="kf-subtitle element-anim-1 scroll-animate" data-animate="active">
+							Bjørn Coffee’de Yeriniz Hazır
+						</div>
+						<h3 class="kf-title element-anim-1 scroll-animate" data-animate="active">
+							Aileniz ve arkadaşlarınızla rahat bir ortamda buluşun.
+						</h3>
+					</div>
+
+				</div>
+				
+			</div>
+
+		</div>
+	</section>
+
+</div>

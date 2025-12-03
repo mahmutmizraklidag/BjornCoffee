@@ -1,0 +1,12 @@
+﻿[
+  {
+    "outputFile": "wwwroot/css/main.css",
+    "inputFiles": [
+      "wwwroot/scss/main.scss"
+    ],
+    "minify": {
+      "enabled": true
+    },
+    "sourceMap": false
+  }
+]

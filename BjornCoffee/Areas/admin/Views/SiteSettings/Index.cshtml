@@ -1,0 +1,112 @@
+﻿@model IEnumerable<SiteSetting>
+
+@{
+    ViewData["Title"] = "Site Ayarları";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold"><i class="bi bi-gear-fill me-2"></i>Site Ayarları</h2>
+        <a asp-action="Create" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Yeni Ayar
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table id="myTable" class="display table table-hover table-striped align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Telefon</th>
+                            <th>Email</th>
+                            <th>Adres</th>
+                            <th>Facebook</th>
+                            <th>Instagram</th>
+                            <th>Twitter</th>
+                            <th>LinkedIn</th>
+                            <th>YouTube</th>
+                            <th>Logo</th>
+                            <th>SMTP Sunucusu</th>
+                            <th>SMTP Portu</th>
+                            <th>SMTP Gönderen Mail</th>
+                            <th>Mail Şifresi</th>
+                            <th>Bilgi Mailleri</th>
+                            <th>Keywords</th>
+                            <th>Meta Açıklama</th>
+                            <th>Meta Başlık</th>
+                            <th>Dil</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.Phone</td>
+                                <td>@item.Email</td>
+                                <td>@item.Address</td>
+                                <td>@item.Facebook</td>
+                                <td>@item.Instagram</td>
+                                <td>@item.Twitter</td>
+                                <td>@item.LinkedIn</td>
+                                <td>@item.YouTube</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Logo))
+                                    {
+                                        <img src="@Url.Content("~/img/" + item.Logo)" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;" />
+                                    }
+                                </td>
+                                <td>@item.SmtpServer</td>
+                                <td>@item.SmtpPort</td>
+                                <td>@item.SmtpEmail</td>
+                                <td>@item.EmailPassword</td>
+                                <td>@item.InfoMail</td>
+                                <td>@item.Keywords</td>
+                                <td>@item.MetaDescription</td>
+                                <td>@item.MetaTitle</td>
+                                <td>@item.Language</td>
+                                <td>
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning me-1">
+                                        <i class="bi bi-pencil-fill"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+    <script>
+        $(document).ready(function () {
+            $('#myTable').DataTable({
+                // Türkçe dil desteği
+                "language": {
+                    "url": "//cdn.datatables.net/plug-ins/1.13.6/i18n/tr.json"
+                }
+            });
+        });
+    </script>
+}
+<style>
+    .table img {
+        transition: transform 0.2s ease;
+    }
+
+        .table img:hover {
+            transform: scale(1.1);
+        }
+
+    .btn-group-vertical .btn {
+        margin: 2px 0;
+    }
+
+</style>

@@ -1,0 +1,338 @@
+﻿@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "Ürünlerimiz";
+    ViewData["MetaDescription"] = "Björn Coffee Ürünlerimize Göz Atın";
+    ViewData["MetaKeywords"] = "Björn Coffee";
+    int? activeParentId = ViewBag.ActiveParentId as int?;
+}
+
+<style>
+    /* --- SAYFA GENEL STİLLERİ --- */
+    .products-page-wrapper {
+        padding: 40px 0 60px 0;
+    }
+
+    .products-page-hero {
+        padding: 80px 0 50px 0;
+        text-align: center;
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .products-page-hero-title {
+        font-size: 52px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .products-page-header {
+        text-align: center;
+        margin-bottom: 30px;
+        margin-top: 60px;
+    }
+
+    .products-page-subtitle {
+        font-size: 19px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 8px;
+        color: #018036;
+    }
+
+    .products-page-title {
+        font-size: 31px;
+        margin: 0;
+    }
+
+    .products-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .product-card-name{
+        color: #018036;
+    }
+    .products-tab {
+        border: 1px solid #333;
+        background: #fff;
+       /*  padding: 8px 16px; */
+        font-size: 14px;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: 0.25s ease;
+        color: #018036;
+    }
+
+        .products-tab.is-active {
+            background: #018036;
+            color: #fff;
+        }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(1,1fr);
+        gap: 20px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+    @@media (min-width:768px) {
+        .products-grid {
+            grid-template-columns: repeat(2,1fr);
+        }
+    }
+    @@media (min-width:992px) {
+        .products-grid {
+            grid-template-columns: repeat(4,1fr);
+            padding-left: 50px;
+            padding-right: 50px;
+        }
+    }
+
+    .product-card {
+        
+        padding: 12px;
+        text-align: center;
+        transition: .2s ease;
+        cursor: pointer;
+    }
+
+        .product-card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
+        }
+
+    .product-card-image img {
+        display: block;
+        width: 100%;
+        max-width: 400px;
+        max-height: 400px;
+        margin: auto;
+        object-fit: cover;
+    }
+
+    .product-card-hidden {
+        display: none !important;
+    }
+
+    /* --- LIGHTBOX (POPUP) --- */
+    .lightbox-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.85);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 99999;
+    }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+    .lightbox-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+    }
+
+        .lightbox-content img {
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 4px;
+        }
+
+    .lightbox-prev, .lightbox-next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 42px;
+        color: #fff;
+        cursor: pointer;
+        padding: 10px;
+        user-select: none;
+    }
+
+    .lightbox-prev {
+        left: -60px;
+    }
+
+    .lightbox-next {
+        right: -60px;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: -45px;
+        right: -45px;
+        font-size: 38px;
+        color: #fff;
+        cursor: pointer;
+    }
+    /* ÜRÜN ÜZERİ HOVER EFEKTLERİ */
+    .product-card-image {
+        position: relative;
+        overflow: hidden;
+    }
+
+        .product-card-image img {
+            transition: 0.4s ease;
+        }
+
+        /* Blur + karartma */
+        .product-card-image:hover img {
+            filter: blur(3px) brightness(0.5);
+            transform: scale(1.05);
+        }
+
+    /* Yazı overlay */
+    .product-card-name-overlay {
+        position: absolute;
+        bottom: 10px;
+        left: 10px;
+        background: #018036;
+        color: #fff;
+        padding: 5px 12px;
+        font-size: 16px;
+        opacity: 0;
+        transition: 0.3s ease;
+        border-radius: 3px;
+    }
+
+    /* Hover olunca yazı görünsün */
+    .product-card-image:hover .product-card-name-overlay {
+        opacity: 1;
+    }
+
+</style>
+
+<div class="wrapper">
+
+    <section class="products-page-hero" style="background-image:url('@Url.Content("~/img/bread.png")');height:400px;">
+        <h1 class="products-page-hero-title">Ürünlerimiz</h1>
+    </section>
+
+    <section>
+        <div class="products-page-header">
+            <div class="products-page-subtitle">Bjørn Coffee</div>
+            <h3 class="products-page-title">Ürünlerimize Göz Atın</h3>
+        </div>
+
+        <div class="products-tabs">
+            <button class="products-tab @(activeParentId == null ? "is-active" : "")" data-parent-id="">Tümünü Gör</button>
+
+            @foreach (var parent in (List<Product>)ViewBag.ParentProducts)
+            {
+                <button class="products-tab @(activeParentId == parent.Id ? "is-active" : "")"
+                        data-parent-id="@parent.Id">
+                    @parent.Name
+                </button>
+            }
+        </div>
+
+        <div class="products-grid">
+            @foreach (var item in Model)
+            {
+                <div class="product-card" data-parent-id="@item.ParentId">
+                    <div class="product-card-image">
+                        <img src="@Url.Content("~/img/" + item.Image)" alt="@item.Name" />
+                        <div class="product-card-name-overlay">@item.Name</div>
+                    </div>
+                    
+                </div>
+            }
+        </div>
+    </section>
+
+</div>
+
+<!-- LIGHTBOX HTML -->
+<div class="lightbox-overlay" id="lightbox">
+    <div class="lightbox-content">
+        <span class="lightbox-close" id="lightboxClose">×</span>
+        <span class="lightbox-prev" id="lightboxPrev">‹</span>
+        <span class="lightbox-next" id="lightboxNext">›</span>
+        <img id="lightboxImage" src="" alt="Popup Image" />
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+
+            /* --------------------------- FİLTRELEME --------------------------- */
+            var activeParentId = '@(activeParentId?.ToString() ?? "")';
+            var tabs = document.querySelectorAll('.products-tab');
+            var cards = document.querySelectorAll('.product-card');
+
+            function applyFilter(parentId) {
+                tabs.forEach(t => t.classList.toggle('is-active', t.dataset.parentId === parentId));
+                cards.forEach(c => {
+                    c.classList.toggle('product-card-hidden',
+                        parentId && c.dataset.parentId !== parentId
+                    );
+                });
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    applyFilter(tab.dataset.parentId || "");
+                });
+            });
+
+            applyFilter(activeParentId || "");
+
+
+            /* --------------------------- LIGHTBOX --------------------------- */
+
+            var images = Array.from(document.querySelectorAll('.product-card-image img'));
+            var lightbox = document.getElementById('lightbox');
+            var lightboxImage = document.getElementById('lightboxImage');
+            var btnPrev = document.getElementById('lightboxPrev');
+            var btnNext = document.getElementById('lightboxNext');
+            var btnClose = document.getElementById('lightboxClose');
+
+            var currentIndex = 0;
+
+            images.forEach((img, i) => {
+                img.addEventListener('click', () => {
+                    currentIndex = i;
+                    openLightbox();
+                });
+            });
+
+            function openLightbox() {
+                lightboxImage.src = images[currentIndex].src;
+                lightbox.classList.add('active');
+            }
+            function closeLightbox() { lightbox.classList.remove('active'); }
+
+            function nextImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                openLightbox();
+            }
+            function prevImage() {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                openLightbox();
+            }
+
+            btnNext.addEventListener('click', nextImage);
+            btnPrev.addEventListener('click', prevImage);
+            btnClose.addEventListener('click', closeLightbox);
+
+            lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextImage();
+                if (e.key === 'ArrowLeft') prevImage();
+            });
+
+        })();
+    </script>
+}

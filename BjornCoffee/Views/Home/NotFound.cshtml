@@ -1,0 +1,153 @@
+﻿@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bjørn Coffee - Sayfa Bulunamadı</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* * BJÖRN COFFEE - 404 SAYFA STİLİ
+                 * Renk Paleti (İskandinav & Kahve Tonları):
+                 * Arka Plan: #fdfbf7 (Çok açık krem/bej)
+                 * Ana Metin: #4a3f35 (Koyu kahve)
+                 * İkincil Metin: #6d5f53 (Orta kahve)
+                 * Vurgu/İkon: #B0A090 (Sütlü kahve/taş)
+                */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background-color: #090c0f; /* İskandinav "Hygge" hissi için sıcak, kırık beyaz */
+            color: #4a3f35;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 100vh; /* Sayfayı dikeyde ortalamak için */
+            padding: 20px;
+        }
+
+        .icon-container {
+            margin-bottom: 2rem;
+            /* SVG ikonu için renk */
+            color: #018036;
+        }
+
+        h1 {
+            font-size: 8rem; /* 404 yazısı */
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+            color: #018036;
+        }
+
+        h2 {
+            font-size: 1.75rem; /* Ana Başlık */
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #6d5f53;
+        }
+
+        p {
+            font-size: 1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            max-width: 450px; /* Metnin çok geniş olmasını engeller */
+            margin-bottom: 2.5rem;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column; /* Mobilde alt alta */
+            gap: 1rem; /* Butonlar arası boşluk */
+        }
+
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px; /* Minimalist ve yumuşak kenarlar */
+            transition: all 0.3s ease;
+            min-width: 220px;
+        }
+
+        .btn-primary {
+            background-color: #4a3f35; /* Koyu kahve */
+            color: #ffffff; /* Beyaz yazı */
+            border: 2px solid #4a3f35;
+        }
+
+            .btn-primary:hover {
+                background-color: #3b322a; /* Hover'da hafif koyulaşma */
+                border-color: #3b322a;
+            }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #4a3f35;
+            border: 2px solid #b0a090; /* İnce, nötr bir çerçeve */
+        }
+
+            .btn-secondary:hover {
+                background-color: #f5f2ed; /* Çok hafif bir arka plan */
+                border-color: #4a3f35;
+            }
+
+        /* Tablet ve üzeri cihazlar için butonları yan yana getir */
+        @@media (min-width: 768px) {
+            .button-container
+
+        {
+            flex-direction: row; /* Geniş ekranda yan yana */
+        }
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="icon-container">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M25 65C25 65 35 55 50 55C65 55 75 65 75 65" stroke="currentColor" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" />
+                <path d="M20 70H80C82.7614 70 85 67.7614 85 65V35C85 32.2386 82.7614 30 80 30H20C17.2386 30 15 32.2386 15 35V65C15 67.7614 17.2386 70 20 70Z" stroke="currentColor" stroke-width="4" />
+                <path d="M70 25L65 20" stroke="currentColor" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" />
+                <path d="M60 20L55 15" stroke="currentColor" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" />
+                <path d="M50 15L45 10" stroke="currentColor" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <h1>404</h1>
+
+        <h2>Görünüşe göre bu sayfa bulunamadı.</h2>
+
+
+
+        <div class="button-container">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Ana Sayfaya Dön</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
